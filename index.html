@@ -612,21 +612,6 @@
   .done-panel { padding-block: 28px; }
   .done-panel h3 { font-size: 52px; font-weight: 300; }
   .done-panel p { margin-block: 24px; }
-  .notice {
-    position: fixed;
-    z-index: 50;
-    left: max(16px, env(safe-area-inset-left, 0px));
-    right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-    max-width: 480px;
-    margin-inline: auto;
-    padding: 20px;
-    border: 1px solid var(--ink);
-    background: var(--white);
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1.45;
-  }
 
   @media (min-width: 600px) {
     .site-header { min-height: 52px; }
@@ -826,74 +811,6 @@
   .f-two { display: grid; gap: 36px; }
   .f-terms { display: grid; margin: 40px 0 0; padding: 0; list-style: none; }
   .f-terms li { padding-block: 12px; border-top: 1px solid var(--line); font-size: 16px; text-wrap: pretty; }
-  .f-cat-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .f-cat-tabs {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    gap: 22px;
-    overflow-x: auto;
-    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
-    background: var(--white);
-    box-shadow: inset 0 -1px var(--line);
-    scrollbar-width: none;
-  }
-  .f-cat-tabs::-webkit-scrollbar { display: none; }
-  .f-cat-tabs button {
-    flex: none;
-    min-height: 48px;
-    padding: 12px 0 9px;
-    border: 0;
-    border-bottom: 3px solid var(--clear);
-    background: var(--clear);
-    color: var(--muted);
-    font: inherit;
-    font-size: 14px;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .f-cat-tabs button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); }
-  .f-cat-tabs small { margin-left: 6px; font-size: 12px; color: var(--muted); }
-  .f-cat-inner { padding: 0 max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px)); }
-  .f-cat-status { margin-top: 24px; font-size: 16px; color: var(--muted); }
-  .f-cat-status:empty { display: none; }
-  .f-cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; margin: 24px 0 0; padding: 0; list-style: none; }
-  .f-cat-item { min-width: 0; }
-  /* Фото — клетка листа на 24 вещи: размер и место фона ставит скрипт. */
-  .f-cat-photo { display: block; aspect-ratio: 4 / 3; background-color: var(--paper); background-repeat: no-repeat; }
-  .f-cat-item .f-item-name { margin-top: 10px; font-size: 15px; }
-  .f-cat-item .f-item-meta { font-size: 13px; overflow-wrap: anywhere; }
-  .f-cat-next {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    margin-top: 40px;
-    border: 1px solid var(--ink);
-    background: var(--white);
-    color: var(--ink);
-    font: inherit;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  .f-cat-cta .f-plan-dialog-actions { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 599px) {
-    .f-cat-cta p { display: none; }
-  }
-  @media (min-width: 600px) {
-    .f-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; }
-    .f-cat-next { width: auto; margin-inline: auto; padding-inline: 40px; }
-    .f-cat-cta .f-plan-dialog-actions { grid-template-columns: auto; }
-  }
-  @media (min-width: 1000px) {
-    .f-cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
-    .f-cat-tabs { padding-inline: 32px; }
-    .f-cat-inner { padding-inline: 32px; }
-    .f-cat-item .f-item-name { font-size: 16px; }
-    .f-cat-item .f-item-meta { font-size: 14px; }
-  }
-  .f-item-name { margin-top: 14px; font-size: 16px; font-weight: 400; line-height: 1.3; letter-spacing: 0; }
-  .f-item-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
   .f-put { margin-top: 4px; }
 
   .f-faq-list details { border-top: 1px solid var(--line); }
@@ -3415,7 +3332,7 @@
       </svg>
     </a>
     <nav class="header-nav" aria-label="Главное">
-      <a class="catalog-link" id="catalog-link" href="#showcase">Каталог</a>
+      <a class="catalog-link" id="catalog-link" href="catalog/">Каталог</a>
       <a class="button header-cta" id="header-cta" href="#send" data-upload-kind="photo" hidden>Пришлите фото комнаты</a>
     </nav>
   </header>
@@ -3490,18 +3407,18 @@
 
         <nav class="sc-catalog" aria-label="Разделы каталога Avelio">
           <div class="sc-categories">
-            <button class="sc-category" type="button" data-catalog-open="sofas">Диваны</button>
-            <button class="sc-category" type="button" data-catalog-open="armchairs">Кресла</button>
-            <button class="sc-category" type="button" data-catalog-open="beds">Кровати</button>
-            <button class="sc-category" type="button" data-catalog-open="tables">Обеденные столы</button>
-            <button class="sc-category" type="button" data-catalog-open="chairs">Стулья</button>
-            <button class="sc-category" type="button" data-catalog-open="coffee">Журнальные столики</button>
-            <button class="sc-category" type="button" data-catalog-open="cabinets">Тумбы и комоды</button>
-            <button class="sc-category" type="button" data-catalog-open="storage">Буфеты и шкафы</button>
-            <button class="sc-category" type="button" data-catalog-open="poufs">Пуфы и банкетки</button>
-            <button class="sc-category" type="button" data-catalog-open="desks">Туалетные столики и кабинет</button>
+            <a class="sc-category" href="catalog/?s=sofas">Диваны</a>
+            <a class="sc-category" href="catalog/?s=armchairs">Кресла</a>
+            <a class="sc-category" href="catalog/?s=beds">Кровати</a>
+            <a class="sc-category" href="catalog/?s=tables">Обеденные столы</a>
+            <a class="sc-category" href="catalog/?s=chairs">Стулья</a>
+            <a class="sc-category" href="catalog/?s=coffee">Журнальные столики</a>
+            <a class="sc-category" href="catalog/?s=cabinets">Тумбы и комоды</a>
+            <a class="sc-category" href="catalog/?s=storage">Буфеты и шкафы</a>
+            <a class="sc-category" href="catalog/?s=poufs">Пуфы и банкетки</a>
+            <a class="sc-category" href="catalog/?s=desks">Туалетные столики и кабинет</a>
           </div>
-          <button class="sc-all" type="button" data-catalog-open>Весь каталог ↗</button>
+          <a class="sc-all" href="catalog/">Весь каталог ↗</a>
         </nav>
 
         <p class="sc-live" aria-live="polite" aria-atomic="true"></p>
@@ -4474,29 +4391,6 @@
       </div>
     </div>
   </dialog>
-
-  <dialog class="f-plan-dialog f-cat-dialog" id="f-cat-dialog" aria-labelledby="f-cat-dialog-title" hidden>
-    <div class="f-plan-dialog-bar">
-      <p id="f-cat-dialog-title">Каталог</p>
-      <button class="f-plan-close" id="f-cat-close" type="button" aria-label="Закрыть каталог">×</button>
-    </div>
-    <div class="f-cat-body" id="f-cat-body">
-      <div class="f-cat-tabs" id="f-cat-tabs" role="group" aria-label="Разделы каталога"></div>
-      <div class="f-cat-inner">
-        <p class="f-cat-status" id="f-cat-status" role="status"></p>
-        <ul class="f-cat-grid" id="f-cat-grid"></ul>
-        <button class="f-cat-next" id="f-cat-next" type="button" hidden>Показать ещё</button>
-      </div>
-    </div>
-    <div class="f-plan-dialog-cta f-cat-cta">
-      <p>Нажмите «Примерить в&nbsp;моей комнате» у&nbsp;вещи&nbsp;— бесплатно покажем её в&nbsp;вашей комнате.</p>
-      <div class="f-plan-dialog-actions">
-        <a class="button" id="f-cat-send" href="#send" data-upload-kind="photo">Пришлите фото комнаты</a>
-      </div>
-    </div>
-  </dialog>
-
-  <p class="notice" id="catalog-note" role="status" hidden></p>
 </div>
 
 <script src="showcase.js" defer></script>
@@ -4510,14 +4404,6 @@
   const desktop = matchMedia("(min-width: 1000px)");
   const phone = matchMedia("(max-width: 599px)");
 
-
-  let noticeTimer;
-  function notice(text) {
-    clearTimeout(noticeTimer);
-    $("catalog-note").textContent = text;
-    $("catalog-note").hidden = false;
-    noticeTimer = setTimeout(() => { $("catalog-note").hidden = true; }, 6000);
-  }
 
 
   const video = $("hero-video");
@@ -4981,6 +4867,33 @@
     if (oneColumn.matches) picked.scrollIntoView({ behavior: "auto", block: "start" });
   }
 
+  // Карточка каталога сайта (catalog/ → «Примерить в моей комнате») открывает /?pick=<код>:
+  // ветка «фото», вещь строкой над формой, переход к форме. Данные вещи — каталог мини-приложения.
+  (() => {
+    const code = (new URLSearchParams(location.search).get("pick") || "").toUpperCase();
+    if (!/^[A-Z]+-[0-9]+$/.test(code)) return;
+    const source = "https://ishankulovamin4-max.github.io/avelio-catalog/";
+    history.replaceState(history.state, "", location.pathname);
+    fetch(source + "data/catalog.json", { mode: "cors" })
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null)
+      .then((json) => {
+        const item = json && json.items && json.items[code];
+        const show = () => {
+          $("hero-cta").click();
+          if (!item) return;
+          pick(typeof item.n === "string" ? item.n : code, code, {
+            backgroundImage: `url("${source}img/t/${code}.webp?v=${encodeURIComponent(item.v || "")}")`,
+            backgroundSize: "cover",
+            backgroundPosition: "50% 60%"
+          });
+        };
+        show();
+        // Сцена основателей растёт после загрузки картинок — после неё ещё раз к форме.
+        (window.avelioAfterScene || ((run) => run()))(() => requestAnimationFrame(show));
+      });
+  })();
+
   // Витрина: «Примерить» ставит вещь строкой над формой, как лента каталога.
   document.addEventListener("avelio-pick", (event) => {
     const { name, code, image } = event.detail;
@@ -4988,174 +4901,6 @@
       backgroundImage: `url("${image}")`,
       backgroundSize: "contain",
       backgroundPosition: "50% 50%"
-    });
-  });
-
-  // Весь каталог окном поверх страницы. Данные и листы фото грузятся при первом открытии.
-  const catalogDialog = $("f-cat-dialog");
-  const catalogBody = $("f-cat-body");
-  const catalogTabs = $("f-cat-tabs");
-  const catalogGrid = $("f-cat-grid");
-  const catalogNext = $("f-cat-next");
-  const catalogStatus = $("f-cat-status");
-  let catalog = null;
-  let catalogLoading = false;
-  let catalogOpener = null;
-  let section = null;
-  let shown = 0;
-
-  function loadCatalog(done) {
-    if (window.avelioCatalog) {
-      catalog = window.avelioCatalog;
-      done();
-      return;
-    }
-    if (catalogLoading) return;
-    catalogLoading = true;
-    catalogStatus.textContent = "Открываем каталог…";
-    const script = document.createElement("script");
-    script.src = "catalog/items.js";
-    script.onload = () => {
-      catalogLoading = false;
-      catalog = window.avelioCatalog;
-      catalogStatus.textContent = "";
-      done();
-    };
-    script.onerror = () => {
-      catalogLoading = false;
-      script.remove();
-      catalogStatus.textContent = "Каталог не открылся. Закройте окно и попробуйте ещё раз.";
-    };
-    document.head.append(script);
-  }
-
-  function showMore() {
-    const perSheet = catalog.cols * catalog.rows;
-    const cellWidth = catalog.tw + 2 * catalog.pad;
-    const cellHeight = catalog.th + 2 * catalog.pad;
-    const sheetWidth = catalog.cols * cellWidth;
-    const sheetHeight = catalog.rows * cellHeight;
-    const page = section.items.slice(shown, shown + perSheet);
-    const fragment = document.createDocumentFragment();
-    page.forEach(([code, nameIndex, size], offset) => {
-      const index = shown + offset;
-      const cell = index % perSheet;
-      const left = (cell % catalog.cols) * cellWidth + catalog.pad;
-      const top = Math.floor(cell / catalog.cols) * cellHeight + catalog.pad;
-      const name = catalog.names[nameIndex];
-      const item = document.createElement("li");
-      item.className = "f-cat-item";
-      const photo = document.createElement("span");
-      photo.className = "f-cat-photo";
-      photo.setAttribute("role", "img");
-      photo.setAttribute("aria-label", name + " " + code);
-      photo.style.backgroundImage = `url("catalog/${section.id}-${Math.floor(index / perSheet) + 1}.jpg")`;
-      photo.style.backgroundSize = (sheetWidth / catalog.tw * 100).toFixed(4) + "% auto";
-      photo.style.backgroundPosition = (left / (sheetWidth - catalog.tw) * 100).toFixed(4) + "% " + (top / (sheetHeight - catalog.th) * 100).toFixed(4) + "%";
-      const title = document.createElement("h3");
-      title.className = "f-item-name";
-      title.textContent = name;
-      const meta = document.createElement("p");
-      meta.className = "f-item-meta";
-      // Код не рвём по дефису.
-      const codeText = document.createElement("span");
-      codeText.className = "nowrap";
-      codeText.textContent = code;
-      meta.append(size ? size + " · " : "", codeText);
-      const put = document.createElement("a");
-      put.className = "text-link f-put";
-      put.href = "#send";
-      put.dataset.catalogCode = code;
-      put.setAttribute("aria-label", "Примерить в моей комнате: " + code);
-      put.textContent = "Примерить в моей комнате →";
-      item.append(photo, title, meta, put);
-      fragment.append(item);
-    });
-    catalogGrid.append(fragment);
-    shown += page.length;
-    catalogNext.hidden = shown >= section.items.length;
-  }
-
-  function showSection(id) {
-    section = catalog.sections.find((entry) => entry.id === id) || catalog.sections[0];
-    catalogTabs.querySelectorAll("button").forEach((button) => {
-      const active = button.dataset.section === section.id;
-      button.setAttribute("aria-pressed", String(active));
-      if (active) catalogTabs.scrollLeft = button.offsetLeft - (catalogTabs.clientWidth - button.offsetWidth) / 2;
-    });
-    catalogGrid.textContent = "";
-    shown = 0;
-    catalogBody.scrollTop = 0;
-    showMore();
-  }
-
-  function openCatalog(opener, id) {
-    catalogOpener = opener;
-    catalogDialog.hidden = false;
-    catalogDialog.showModal();
-    document.documentElement.classList.add("f-plan-locked");
-    $("f-cat-close").focus();
-    loadCatalog(() => {
-      if (!catalogTabs.childElementCount) {
-        catalog.sections.forEach((entry) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.dataset.section = entry.id;
-          button.setAttribute("aria-pressed", "false");
-          const count = document.createElement("small");
-          count.textContent = entry.items.length;
-          button.append(entry.name, count);
-          catalogTabs.append(button);
-        });
-      }
-      // Вход раздела открывает свой раздел; общий вход оставляет то, что человек уже смотрел.
-      if (id || !section) showSection(id);
-    });
-  }
-
-  function closeCatalog(restoreFocus = true) {
-    if (!catalogDialog.open) return;
-    catalogDialog.close();
-    catalogDialog.hidden = true;
-    document.documentElement.classList.remove("f-plan-locked");
-    if (restoreFocus && catalogOpener && catalogOpener.isConnected) catalogOpener.focus({ preventScroll: true });
-  }
-
-  document.querySelectorAll("[data-catalog-open]").forEach((opener) => {
-    opener.addEventListener("click", () => openCatalog(opener, opener.dataset.catalogOpen));
-  });
-  catalogTabs.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-section]");
-    if (button) showSection(button.dataset.section);
-  });
-  catalogNext.addEventListener("click", showMore);
-  $("f-cat-close").addEventListener("click", () => closeCatalog());
-  catalogDialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeCatalog();
-  });
-  // Кнопку окна ведёт к форме обработчик страницы. Окно закрываем раньше него, на погружении.
-  catalogDialog.addEventListener("click", (event) => {
-    if (event.target.closest("[data-upload-kind]")) {
-      closeCatalog(false);
-      return;
-    }
-    if (event.target !== catalogDialog) return;
-    const rect = catalogDialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeCatalog();
-  }, true);
-  // Вещь из каталога: та же ветка фото, что у кнопки окна, и вещь строкой над формой.
-  catalogGrid.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-catalog-code]");
-    if (!link) return;
-    event.preventDefault();
-    const item = link.closest(".f-cat-item");
-    const photo = item.querySelector(".f-cat-photo");
-    $("f-cat-send").click();
-    pick(item.querySelector(".f-item-name").textContent, link.dataset.catalogCode, {
-      backgroundImage: photo.style.backgroundImage,
-      backgroundSize: photo.style.backgroundSize,
-      backgroundPosition: photo.style.backgroundPosition
     });
   });
 

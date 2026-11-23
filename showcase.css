@@ -153,6 +153,33 @@
   font-size: 14px;
 }
 
+/*
+ * Фото вещи ещё в пути (медленная сеть): переход не ждёт его,
+ * на месте картинки тонкое кольцо. Появляется не сразу — быстрые загрузки его не показывают.
+ */
+.sc .sc-visual.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid rgba(170, 167, 162, .22);
+  border-top-color: var(--sc-muted);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sc-loading-spin 900ms linear infinite, sc-loading-in 240ms ease-out 400ms forwards;
+}
+
+@keyframes sc-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sc-loading-in {
+  to { opacity: .8; }
+}
+
 .sc .sc-hint {
   display: none;
 }
@@ -383,6 +410,8 @@
 
 .sc .sc-category,
 .sc .sc-all {
+  display: inline-flex;
+  align-items: center;
   flex: none;
   padding: 8px 2px;
   font-size: 11px;
@@ -557,5 +586,9 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .sc .sc-visual.is-loading::after {
+    opacity: .8;
   }
 }

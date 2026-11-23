@@ -242,12 +242,16 @@
      * Декодируется тот же img, который будет показан.
      * Источники уже обрезаны снаружи: без canvas, копий и промежуточных URL.
      */
-    function load(index) {
+    function load(index, priority = "low") {
       if (loading.has(index)) return loading.get(index);
 
       const record = slides[index];
+      // Пока фото в пути, на месте вещи тонкое кольцо (showcase.css, .is-loading).
+      record.visual.classList.add("is-loading");
       const promise = (async () => {
         try {
+          // Фото, к которому листают сейчас, сеть отдаёт раньше фоновых.
+          if ("fetchPriority" in record.image) record.image.fetchPriority = priority;
           record.image.src = imagePath(ITEMS[index]);
           await record.image.decode();
 
@@ -260,12 +264,24 @@
           record.ready = true;
           record.image.hidden = false;
           record.missing.hidden = true;
+          record.visual.classList.remove("is-loading");
+          // Фото пришло на уже показанную вещь — проявляется, а не мигает.
+          if (
+            !record.slide.hidden &&
+            !reduced.matches &&
+            typeof record.image.animate === "function"
+          ) {
+            record.image.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: 420, easing: "ease-out" }
+            );
+          }
           return true;
         } catch {
-          // Нераскодированное фото не участвует в переходе.
           record.ready = false;
           record.image.hidden = true;
           record.missing.hidden = false;
+          record.visual.classList.remove("is-loading");
           return false;
         }
       })();
@@ -286,15 +302,15 @@
     }
 
     /*
-     * До трёх фоновых загрузок с decode за раз.
-     * Условия запуска прежние: рядом с экраном, не в фоне и не во время перехода.
+     * До трёх фоновых загрузок с decode за раз: рядом с экраном и не в фоне.
+     * Переходы подгрузку не останавливают — иначе при листании подряд
+     * дальние фото не успевают прийти (фаза 45).
      */
     function scheduleIdle() {
       if (
         !firstReady ||
         !nearby ||
         document.hidden ||
-        busy ||
         idleScheduled ||
         idleWorking
       ) return;
@@ -305,7 +321,7 @@
       const work = deadline => {
         idleScheduled = false;
 
-        if (!nearby || document.hidden || busy) return;
+        if (!nearby || document.hidden) return;
         if (deadline && !deadline.didTimeout && deadline.timeRemaining() < 8) {
           scheduleIdle();
           return;
@@ -562,11 +578,11 @@
       armAuto();
 
       try {
-        // Загрузка может закончиться позднее перехвата; она не владеет run().
-        // Ждём только цель: неготовая текущая картинка не держит нажатия (load не бросает).
+        // Переход не ждёт фото цели: вещь подлетает с кольцом загрузки,
+        // фото проявится после decode (load). Иначе на медленной сети лента
+        // стоит, а следующий свайп потом перескакивает через вещь (фаза 45).
+        load(target, "high");
         load(from);
-        await load(target);
-        if (id !== runId) return;
 
         transition.phase = "preparing";
         const old = slides[from];

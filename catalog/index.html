@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only dark">
+<title>Каталог мебели — Avelio</title>
+<meta name="description" content="Каталог мебели Avelio: диваны, кресла, кровати, обеденные столы, стулья, журнальные столики, тумбы, буфеты, пуфы и банкетки. Фото, размеры и коды моделей.">
+<link rel="canonical" href="https://aveliomebel.com/catalog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avelio">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://aveliomebel.com/catalog/">
+<meta property="og:title" content="Каталог мебели Avelio">
+<meta property="og:image" content="https://aveliomebel.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#101112">
+<link rel="preconnect" href="https://ishankulovamin4-max.github.io" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Шрифт не держит отрисовку: текст сразу системным, Onest подменяет его, когда загрузится. -->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <a class="skip" href="#grid">К списку моделей</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="../" aria-label="Avelio — на главную">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11.04 -12.54 574.08 125.08" fill="currentColor" role="img" aria-label="Avelio">
+        <g>
+          <path fill-rule="evenodd" d="M0 98 H8 L40 0 H43 L77 98 H84 V100 H55 V98 H64 L53.25 67 H20.75 L10.6 98 H22 V100 H0 Z M21.4 65 H52.56 L36.5 18 Z"/>
+        </g>
+        <g transform="translate(94 0)">
+          <path d="M0 0 H29 V2 H20 L47 81 L73 2 H63 V0 H84 V2 H76 L43 101.5 H40 L6 2 H0 Z"/>
+        </g>
+        <g transform="translate(210 0)">
+          <path d="M0 0 H64 L65 20 H63 C61 6 58 2 46 2 H20 V48 H37 C44 48 46 45 46 37 H48 V61 H46 C46 53 44 50 37 50 H20 V98 H47 C59 98 63 92 65 78 H67 L66 100 H0 V98 H8 V2 H0 Z"/>
+        </g>
+        <g transform="translate(312 0)">
+          <path d="M0 0 H29 V2 H20 V98 H42 C54 98 59 90 62 76 H64 L62 100 H0 V98 H8 V2 H0 Z"/>
+        </g>
+        <g transform="translate(400 0)">
+          <path d="M0 0 H32 V2 H22 V98 H32 V100 H0 V98 H10 V2 H0 Z"/>
+        </g>
+        <g transform="translate(466 0)">
+          <path fill-rule="evenodd" d="M43 -1.5 C70 -1.5 86 18 86 50 C86 82 70 101.5 43 101.5 C16 101.5 0 82 0 50 C0 18 16 -1.5 43 -1.5 Z M43 0.5 C64 0.5 73 20 73 50 C73 80 64 99.5 43 99.5 C22 99.5 13 80 13 50 C13 20 22 0.5 43 0.5 Z"/>
+        </g>
+      </svg>
+      </a>
+      <a class="top-link" href="../#send">Пришлите фото комнаты</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="list-view">
+    <div class="head">
+      <h1>Каталог</h1>
+      <p class="head-count" id="total" aria-live="polite"></p>
+    </div>
+
+    <form class="search" id="search" role="search" autocomplete="off">
+      <label class="visually-hidden" for="q">Поиск по названию или коду</label>
+      <input id="q" name="q" type="search" placeholder="Название или код, например PL-001" enterkeyhint="search" spellcheck="false">
+    </form>
+
+    <nav class="chips chips-sections" id="sections" aria-label="Разделы каталога"></nav>
+    <div class="chips chips-types" id="types" role="group" aria-label="Тип" hidden></div>
+
+    <div class="controls" id="controls">
+      <label class="select" id="width-box" hidden>
+        <span class="visually-hidden">Ширина</span>
+        <select id="width"></select>
+      </label>
+      <label class="select">
+        <span class="visually-hidden">Порядок</span>
+        <select id="sort">
+          <option value="">Как в каталоге</option>
+          <option value="wa">Сначала узкие</option>
+          <option value="wd">Сначала широкие</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="sized" type="checkbox">
+        <span>Только с размерами</span>
+      </label>
+    </div>
+
+    <div class="result">
+      <p id="found" role="status"></p>
+      <button class="reset" id="reset" type="button" hidden>Сбросить фильтры</button>
+    </div>
+
+    <p class="status" id="status" role="status">Загружаем каталог…</p>
+    <ul class="grid" id="grid"></ul>
+    <div class="more-box">
+      <button class="more" id="more" type="button" hidden>Показать ещё</button>
+    </div>
+  </main>
+
+  <div class="card-layer" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+    <div class="card-bar">
+      <div class="wrap card-bar-row">
+        <button class="back" id="back" type="button"><span aria-hidden="true">←</span> <span id="back-text">Назад</span></button>
+        <a class="brand brand-small" href="../" aria-label="Avelio — на главную"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-11.04 -12.54 574.08 125.08" fill="currentColor" role="img" aria-label="Avelio">
+        <g>
+          <path fill-rule="evenodd" d="M0 98 H8 L40 0 H43 L77 98 H84 V100 H55 V98 H64 L53.25 67 H20.75 L10.6 98 H22 V100 H0 Z M21.4 65 H52.56 L36.5 18 Z"/>
+        </g>
+        <g transform="translate(94 0)">
+          <path d="M0 0 H29 V2 H20 L47 81 L73 2 H63 V0 H84 V2 H76 L43 101.5 H40 L6 2 H0 Z"/>
+        </g>
+        <g transform="translate(210 0)">
+          <path d="M0 0 H64 L65 20 H63 C61 6 58 2 46 2 H20 V48 H37 C44 48 46 45 46 37 H48 V61 H46 C46 53 44 50 37 50 H20 V98 H47 C59 98 63 92 65 78 H67 L66 100 H0 V98 H8 V2 H0 Z"/>
+        </g>
+        <g transform="translate(312 0)">
+          <path d="M0 0 H29 V2 H20 V98 H42 C54 98 59 90 62 76 H64 L62 100 H0 V98 H8 V2 H0 Z"/>
+        </g>
+        <g transform="translate(400 0)">
+          <path d="M0 0 H32 V2 H22 V98 H32 V100 H0 V98 H10 V2 H0 Z"/>
+        </g>
+        <g transform="translate(466 0)">
+          <path fill-rule="evenodd" d="M43 -1.5 C70 -1.5 86 18 86 50 C86 82 70 101.5 43 101.5 C16 101.5 0 82 0 50 C0 18 16 -1.5 43 -1.5 Z M43 0.5 C64 0.5 73 20 73 50 C73 80 64 99.5 43 99.5 C22 99.5 13 80 13 50 C13 20 22 0.5 43 0.5 Z"/>
+        </g>
+      </svg></a>
+      </div>
+    </div>
+    <article class="wrap card-body" id="card-body"></article>
+  </div>
+
+  <script src="catalog.js" defer></script>
+</body>
+</html>
