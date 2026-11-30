@@ -27,16 +27,8 @@
 <style>:root{color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
-/* Сцена основателей грузится в два шага: сначала первый кадр, после его загрузки — остальные позы.
-   manifest, texts и картинки стартуют здесь; founders.js берёт готовое из window.__foundersBoot.
-   Блоки ниже сцены (витрина, пример, процесс, заказ, план) ждут avelioAfterScene: сцена готова
-   или не включилась (founders.js зовёт avelioSceneDone), человек долистал до конца сцены, страховка 40 с. */
+/* Сцены первого экрана в /ua/ нет (Munisa 30.11): блоки ниже не ждут её, отложенные картинки (data-defer-src) получают адрес сразу. */
 (function () {
-  var done = false;
-  var queue = [];
-  // Все lazy-картинки ниже сцены (data-defer-src): во время разбора страница короткая, а на медленной
-  // сети браузер считает «близким» до 6000 px — lazy тянул их вместе со сценой. Адрес ставится при
-  // release, раньше скриптов блоков; lazy остаётся. Адрес, уже поставленный скриптом блока, не трогаем.
   function undefer() {
     var deferred = document.querySelectorAll("img[data-defer-src]");
     for (var k = 0; k < deferred.length; k++) {
@@ -44,104 +36,11 @@
       deferred[k].removeAttribute("data-defer-src");
     }
   }
-  function release() {
-    if (done) return;
-    done = true;
-    removeEventListener("scroll", check);
-    undefer();
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", undefer);
-    var list = queue;
-    queue = [];
-    for (var i = 0; i < list.length; i++) {
-      try { list[i](); } catch (error) { console.error(error); }
-    }
-  }
-  function check() {
-    var founders = document.getElementById("founders");
-    if (!founders) { if (scrollY > 0) release(); return; }
-    if (scrollY > 0 && founders.getBoundingClientRect().bottom < innerHeight) release();
-  }
-  // Отпустили во время разбора (быстрая прокрутка) — картинки, разобранные после release, ещё без адреса.
-  // Скрипт блока стоит ниже своих картинок: ставим адреса всему разобранному до его колбэка (план: ready → decode).
-  window.avelioAfterScene = function (fn) { if (done) { undefer(); fn(); } else queue.push(fn); };
-  window.avelioSceneDone = release;
-  addEventListener("scroll", check, { passive: true });
-  document.addEventListener("DOMContentLoaded", check);
-  setTimeout(release, 40000);
-
-  if (!window.fetch || !window.Promise) return;
-  var dir = "founders/room/";
-  var images = {};
-  function json(url) {
-    return fetch(url).then(function (response) {
-      if (!response.ok) throw new Error(url + ": HTTP " + response.status);
-      return response.json();
-    });
-  }
-  function image(file) {
-    if (typeof file !== "string" || images[file]) return;
-    var img = new Image();
-    img.decoding = "async";
-    img.fetchPriority = "high";
-    images[file] = new Promise(function (resolve, reject) {
-      img.onload = function () { resolve(img); };
-      img.onerror = function () { reject(new Error("Не завантажено: " + file)); };
-    });
-    images[file].catch(function () {});
-    img.src = dir + file;
-  }
-  var manifest = json(dir + "manifest.json");
-  var texts = json("founders/texts.json");
-  // Обложка ролика первого экрана — раньше сцены: двадцать картинок сцены разом делят канал,
-  // и на медленной сети обложка приходила последней. Ждём её не дольше 3 с.
-  var poster = new Image();
-  var posterDone = new Promise(function (resolve) {
-    poster.onload = poster.onerror = function () { resolve(); };
-    setTimeout(resolve, 3000);
-  });
-  poster.fetchPriority = "high";
-  poster.src = "../video/hero.jpg";
-  var sceneManifest;
-  var finishFirst;
-  var first = new Promise(function (resolve) { finishFirst = resolve; });
-  var started = Promise.all([manifest, posterDone]).then(function (result) {
-    var m = result[0];
-    sceneManifest = m;
-    var people = m.people || {};
-    var amin = people.amin || {};
-    var roman = people.roman || {};
-    var files = [m.room && m.room.sketch, m.sofa && m.sofa.a && m.sofa.a.file,
-      m.card && m.card.file, (amin.poses || {}).hold, (amin.fronts || {}).hold, (roman.poses || {}).calm,
-      m.sofa && m.sofa.b && m.sofa.b.file, m.room && m.room.file,
-      (amin.poses || {}).pleased, (amin.poses || {}).blink, (roman.poses || {}).blink];
-    var time = performance.now();
-    files.forEach(image);
-    var jobs = [];
-    files.forEach(function (file) {
-      if (typeof file === "string" && images[file]) jobs.push(images[file].catch(function () {}));
-    });
-    Promise.all(jobs).then(function () {
-      finishFirst({ ms: performance.now() - time });
-    }).catch(function () { finishFirst({ ms: null }); });
-  }).catch(function () { finishFirst({ ms: null }); });
-  var second = first.then(function () {
-    return started.then(function () {
-      if (!sceneManifest) return;
-      var people = sceneManifest.people || {};
-      var amin = people.amin || {};
-      var roman = people.roman || {};
-      var lists = [amin.poses || {}, roman.poses || {}, amin.fronts || {}];
-      for (var i = 0; i < lists.length; i++) {
-        for (var name in lists[i]) image(lists[i][name]);
-      }
-    });
-  }).catch(function () {});
-  texts.catch(function () {});
-  window.__foundersBoot = { manifest: manifest, texts: texts, images: images, started: started, poster: poster, first: first, second: second };
+  window.avelioAfterScene = function (fn) { undefer(); fn(); };
+  window.avelioSceneDone = function () {};
+  document.addEventListener("DOMContentLoaded", undefer);
 })();
-
 </script>
-<link rel="preload" href="founders/founders.js" as="script" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Шрифт не держит отрисовку: из Китая таблица Google может висеть десятки секунд — текст сразу системным, Onest подменяет его по приходу. -->
@@ -3304,7 +3203,6 @@
   }
 }
 </style>
-<link rel="stylesheet" href="founders/founders.css">
 <link rel="stylesheet" href="video/hero-video.css">
 
 <div id="avelio-start" lang="uk">
@@ -3335,9 +3233,6 @@
   </header>
 
   <main>
-    <!-- Первый экран со сценой основателей: высокая обёртка, внутри липкий экран; сцену строит founders/founders.js -->
-    <div class="founders" id="founders">
-    <div class="founders-pin">
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy shell">
         <h1 id="hero-title">Ваш смак визначає інтер’єр.</h1>
@@ -3371,8 +3266,6 @@
         </div>
       </div>
     </section>
-    </div>
-    </div>
 
     <section class="sc" id="showcase" data-motion="glide" aria-labelledby="showcase-title" aria-roledescription="карусель">
       <div class="sc-shell">
@@ -4224,7 +4117,7 @@
                       </g>
                     </g>
                   </svg>
-                  <p>Відвантажили. Фура їде до&nbsp;вас.</p>
+                  <p>Відвантажили. Контейнер їде до&nbsp;вас.</p>
                 </div>
                 <div class="o-msg o-live" data-card="E" data-stage="5" data-wait="2600" hidden>
                   <span class="o-caption">Ваша адреса</span>
@@ -4309,7 +4202,7 @@
               <p>Меблі перевіряє наша команда у&nbsp;Фошані, Китай.</p>
             </div>
           </li>
-          <li><button class="o-stop" type="button">Фура їде до&nbsp;вас</button></li>
+          <li><button class="o-stop" type="button">Контейнер їде до&nbsp;вас</button></li>
           <li><button class="o-stop" type="button">Отримуєте за&nbsp;адресою</button></li>
         </ol>
         <ul class="f-terms o-terms">
@@ -7819,7 +7712,5 @@
 })();
 
 </script>
-<script src="founders/founders.js" defer fetchpriority="high"></script>
 <script src="video/hero-video.js" defer></script>
-<script src="founders/hero-overlay.js" defer></script>
 </body></html>
