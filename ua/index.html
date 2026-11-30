@@ -587,15 +587,15 @@
   }
 
   @media (min-width: 1280px) {
-    /* «Z»: заголовок и текст слева сверху, ролик по центру, кнопки справа снизу. */
+    /* Ролик слева, справа заголовок, текст и кнопки (Munisa 30.11); пара колонок по центру страницы. */
     .hero:not(.is-landscape) {
-      grid-template-columns: minmax(0, 1fr) min(max(300px, calc(var(--hero-video-h) * var(--video-ratio))), 38%) minmax(0, 1fr);
-      grid-template-rows: auto;
-      grid-template-areas: "copy video actions";
-      column-gap: 48px;
+      grid-template-columns: min(max(300px, calc(var(--hero-video-h) * var(--video-ratio))), 40%) minmax(0, 560px);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas: "video ." "video copy" "video actions" "video .";
+      justify-content: center;
+      column-gap: clamp(64px, 7vw, 112px);
     }
-    .hero:not(.is-landscape) .hero-copy { align-self: start; padding-top: 8px; }
-    .hero:not(.is-landscape) .hero-actions { align-self: end; padding: 0 0 8px; }
+    .hero:not(.is-landscape) .hero-actions { padding-top: 32px; }
     /* Дуга по центру за роликом; текст лежит поверх неё. */
     .hero:not(.is-landscape) .video-column { isolation: isolate; }
     .hero:not(.is-landscape) .video-column::before {
