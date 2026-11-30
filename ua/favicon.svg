@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-11 -6 112 112"
+     role="img"
+     aria-label="Germa">
+  <path fill="#FFFFFF" d="M-11 -6 H101 V106 H-11 Z"/>
+  <path fill="#161616"
+                stroke="#161616"
+        stroke-width="4"
+        stroke-linejoin="round"
+        d="
+      M44 -1.5
+      C60 -1.5 70 3 74 6
+      L76 26
+      H74
+      C71 9 62 0.5 44 0.5
+      C23 0.5 13 20 13 50
+      C13 80 23 99.5 44 99.5
+      C56 99.5 64 96 66 92
+      V60
+      H56
+      V58
+      H90
+      V60
+      H78
+      V92
+      C72 98 60 101.5 44 101.5
+      C16 101.5 0 82 0 50
+      C0 18 16 -1.5 44 -1.5
+      Z"/>
+</svg>

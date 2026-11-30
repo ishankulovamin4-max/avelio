@@ -208,7 +208,7 @@
 
       const visual = element("div", "sc-visual");
       const image = element("img", "sc-image");
-      image.alt = `${item.name} Avelio ${item.code}`;
+      image.alt = `${item.name} Germa ${item.code}`;
       image.decoding = "async";
       image.draggable = false;
       image.hidden = true;
