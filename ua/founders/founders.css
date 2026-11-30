@@ -238,16 +238,10 @@
 }
 
 /* A: белая галерейная стена, широкий верхний свет, короткие мягкие тени. */
+/* 30.11, только /ua/: героев нет (HIDE_PEOPLE в founders.js) — пятен под их ногами тоже нет.
+   Вернуть героев — вернуть два radial-gradient … at var(--fv-amin|--fv-roman) 80% (как в /founders/founders.css). */
 #founders.is-ready[data-founders-variant="a"] .founder-stage::before {
   background:
-    radial-gradient(
-      ellipse 9% 2.8% at var(--fv-amin) 80%,
-      rgb(68 62 53 / 20%), transparent 100%
-    ),
-    radial-gradient(
-      ellipse 9% 2.8% at var(--fv-roman) 80%,
-      rgb(68 62 53 / 20%), transparent 100%
-    ),
     radial-gradient(
       ellipse 58% 58% at 50% 0%,
       #fff 20%, rgb(255 255 255 / 92%) 50%, transparent 100%

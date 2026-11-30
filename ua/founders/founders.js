@@ -33,6 +33,9 @@
 
   const ROOM_DIR = "founders/room/";
   const KEYS = ["amin", "roman"];
+  // 30.11, только /ua/: Амина и Романа не показываем — фигуры, их тени, пальцы на карточке и подписи
+  // имён не выводятся; рамка, диван и полёт карточки в рамку остаются. Вернуть героев — false.
+  const HIDE_PEOPLE = true;
 
   const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -852,7 +855,8 @@
         element("span", "founder-name-role", copy.role)
       );
 
-      stage.append(body, name);
+      if (HIDE_PEOPLE) stage.append(body);
+      else stage.append(body, name);
 
       const art = scratch();
       people[key] = { key, body, name, art, cache: "" };
@@ -2068,6 +2072,10 @@
   }
 
   function drawFigure(c, key) {
+    if (HIDE_PEOPLE) {
+      drawnColumns[key] = false;
+      return;
+    }
     const r = geo.people[key].rect;
     const m = c.getTransform();
     const art = people[key].art.canvas;
@@ -2176,7 +2184,7 @@
   function drawGroundShadows(c, st) {
     const g = geo;
     const color = look.contactShadowColor;
-    for (const key of KEYS) {
+    for (const key of HIDE_PEOPLE ? [] : KEYS) {
       softEllipse(c, g.people[key].cx, g.feetY - 0.004 * g.H, 175 * g.s, 0.014 * g.H, color, 1);
     }
     const r = sofaRect(g, st.move, st);
@@ -2471,7 +2479,7 @@
   // точках, там же, где верх фигуры: в живом пути с тем же сдвигом, что карточка.
   function drawFront(c, st, shift = { dx: 0, dy: 0 }) {
     const frame = st.amin.from;
-    if (st.card.alpha <= 0 || st.amin.to !== frame || !HELD.includes(frame)) return;
+    if (HIDE_PEOPLE || st.card.alpha <= 0 || st.amin.to !== frame || !HELD.includes(frame)) return;
     const person = people.amin;
     const art = person.art.canvas;
     const front = frontArt(person, frame, art.width, art.height);
