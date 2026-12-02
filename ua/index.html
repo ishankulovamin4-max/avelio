@@ -3242,9 +3242,9 @@
         <div class="video-column">
           <div class="video-frame">
             <!-- Ролик: фоном немые копии без звуковой дорожки (video/hero-silent.mp4, на телефоне video/hero-phone-silent.mp4) — кнопка громкости или браузер не могут включить голос, которого в файле нет. Со звуком — video/hero.mp4 / hero-phone.mp4 из data-sound-src. Заменили hero.mp4 — пересоздать копию: ffmpeg -i hero.mp4 -map 0:v:0 -c copy -an -movflags +faststart hero-silent.mp4. Звук, «▶» и запуск — video/hero-video.js. -->
-            <video id="hero-video" muted playsinline webkit-playsinline x5-playsinline autoplay loop preload="metadata" poster="../video/hero.jpg" aria-label="Відео Germa: шоурум у Фошані">
-              <source src="../video/hero-phone-silent.mp4" data-sound-src="../video/hero-phone.mp4" type="video/mp4" media="(max-width: 699px)">
-              <source src="../video/hero-silent.mp4" data-sound-src="../video/hero.mp4" type="video/mp4">
+            <video id="hero-video" muted playsinline webkit-playsinline x5-playsinline autoplay loop preload="metadata" poster="video/hero.jpg" aria-label="Відео Germa: шоурум у Фошані">
+              <source src="video/hero-phone-silent.mp4" data-sound-src="video/hero-phone.mp4" type="video/mp4" media="(max-width: 699px)">
+              <source src="video/hero-silent.mp4" data-sound-src="video/hero.mp4" type="video/mp4">
               Ваш браузер не підтримує відео.
             </video>
             <button id="sound-toggle" class="sound-plate" type="button">
