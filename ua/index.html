@@ -326,6 +326,8 @@
   #hero-cta { width: 100%; min-height: 52px; }
   .hero-plan-link { justify-content: center; width: 100%; }
   .hero-aside { display: none; }
+  /* Коротко о главном справа от ролика (Munisa 02.12: «справа мало текста») — только с двух колонок; факты из FAQ и надписей ролика. */
+  .hero-facts { display: none; margin: 0; padding: 0; list-style: none; }
 
   /* Штрих чуть длиннее линии: кольцо и контуры смыкаются без щели. */
   .draw { stroke-dasharray: 1.02 1; }
@@ -548,6 +550,16 @@
     .video-column { grid-area: video; padding: 0; }
     .video-frame { width: 100%; }
     .hero .hero-actions { grid-area: actions; padding: 24px 0 0; }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px 28px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-facts li { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .hero-facts b { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
     /* Горизонтальный ролик: во всю ширину сверху, заголовок и кнопки под ним. */
     .hero.is-landscape {
       grid-template-columns: minmax(0, 1fr);
@@ -614,6 +626,8 @@
     .hero .hero-copy, .hero .hero-actions { z-index: 1; }
     .hero .hero-copy { position: relative; }
     .hero-copy p { font-size: 17px; }
+    .hero-facts li { font-size: 15px; }
+    .hero-facts b { font-size: 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -3237,6 +3251,12 @@
       <div class="hero-copy shell">
         <h1 id="hero-title">Ваш смак визначає інтер’єр.</h1>
         <p>Надішліть фото кімнати — покажемо її на&nbsp;екрані з&nbsp;меблями Germa, які можна замовити.</p>
+        <ul class="hero-facts">
+          <li><b>Безкоштовно і&nbsp;без зобов’язань</b><span>Показ за&nbsp;фото чи&nbsp;кресленням і&nbsp;консультація.</span></li>
+          <li><b>Напряму з&nbsp;фабрик Китаю</b><span>Шоурум Germa у&nbsp;Фошані.</span></li>
+          <li><b>Ціна за&nbsp;кодом</b><span>Надішліть код із&nbsp;каталогу або скриншот — назвемо ціну.</span></li>
+          <li><b>Особистий менеджер</b><span>Веде замовлення від&nbsp;знімка до&nbsp;доставки на&nbsp;об’єкт.</span></li>
+        </ul>
       </div>
       <div class="hero-stage shell">
         <div class="video-column">
